@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  font-family: 'Orbitron', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply min-h-screen bg-slate-950 text-slate-100 antialiased;
+  background: radial-gradient(circle at 20% 10%, rgba(56,189,248,0.18), transparent 18%),
+              radial-gradient(circle at 80% 15%, rgba(129,140,248,0.12), transparent 16%),
+              radial-gradient(circle at 50% 90%, rgba(59,130,246,0.08), transparent 20%),
+              linear-gradient(135deg, #020617 0%, #040912 38%, #060b15 100%);
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+.neon-button {
+  @apply relative inline-flex items-center justify-center overflow-hidden rounded-3xl border border-cyan-300/30 bg-slate-900/85 px-6 py-3 text-white font-semibold tracking-wide transition-all duration-300;
+}
+
+.neon-button::before {
+  content: '';
+  @apply absolute inset-0 rounded-3xl opacity-0 bg-gradient-to-r from-cyan-500/40 via-blue-400/20 to-violet-500/30 blur-2xl transition-opacity duration-300;
+}
+
+.neon-button:hover::before {
+  opacity: 1;
+}
+
+.neon-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 35px rgba(56,189,248,0.24), 0 0 60px rgba(59,130,246,0.12);
+}
+
+.neon-panel {
+  @apply rounded-[2rem] border border-cyan-500/20 bg-slate-950/70 p-6 shadow-[0_0_120px_rgba(56,189,248,0.1)] backdrop-blur-xl;
+}
+
+.neon-card {
+  @apply border border-slate-700/50 bg-slate-900/70 backdrop-blur-xl shadow-[0_0_60px_rgba(56,189,248,0.12)];
+}
+
+.neon-text {
+  text-shadow: 0 0 18px rgba(56,189,248,0.18), 0 0 32px rgba(129,140,248,0.08);
+}
